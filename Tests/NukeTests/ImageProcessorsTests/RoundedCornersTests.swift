@@ -55,7 +55,7 @@ struct ImageProcessorsRoundedCornersTests {
         let processor = ImageProcessors.RoundedCorners(radius: 16, unit: .pixels)
 
         // Then
-        #expect(processor.description == "RoundedCorners(radius: 16.0 pixels, border: nil)")
+        #expect(processor.description == "RoundedCorners(radius: 16.0 pixels, style: continuous, border: nil)")
     }
 
     @Test func descriptionWithBorder() {
@@ -63,6 +63,6 @@ struct ImageProcessorsRoundedCornersTests {
         let processor = ImageProcessors.RoundedCorners(radius: 16, unit: .pixels, border: .init(color: .red, width: 2, unit: .pixels))
 
         // Then
-        #expect(processor.description == "RoundedCorners(radius: 16.0 pixels, border: Border(color: #FF0000, width: 2.0 pixels))")
+        #expect(processor.description == "RoundedCorners(radius: 16.0 pixels, style: continuous, border: Border(color: #FF0000, width: 2.0 pixels))")
     }
 }

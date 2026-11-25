@@ -6,6 +6,7 @@ import CoreGraphics
 import Foundation
 import ImageIO
 import os
+import SwiftUI
 
 #if os(watchOS)
 import WatchKit.WKInterfaceDevice
@@ -112,8 +113,9 @@ struct ImageProcessingExtensions {
 
     /// Adds rounded corners with the given radius to the image.
     /// - parameter radius: Radius in pixels.
+    /// - parameter continuousStyle: `true` draws the system continuous corner curve.
     /// - parameter border: Optional stroke border.
-    func byAddingRoundedCorners(radius: CGFloat, border: ImageProcessingOptions.Border? = nil) -> PlatformImage? {
+    func byAddingRoundedCorners(radius: CGFloat, continuousStyle: Bool = true, border: ImageProcessingOptions.Border? = nil) -> PlatformImage? {
         guard let cgImage = image.cgImage else {
             return nil
         }
@@ -121,7 +123,12 @@ struct ImageProcessingExtensions {
             return nil
         }
         let rect = CGRect(origin: CGPoint.zero, size: cgImage.size)
-        let path = CGPath(roundedRect: rect, cornerWidth: radius, cornerHeight: radius, transform: nil)
+        let path: CGPath
+        if continuousStyle {
+            path = RoundedRectangle(cornerRadius: radius, style: .continuous).path(in: rect).cgPath
+        } else {
+            path = CGPath(roundedRect: rect, cornerWidth: radius, cornerHeight: radius, transform: nil)
+        }
         ctx.addPath(path)
         ctx.clip()
         ctx.draw(cgImage, in: CGRect(origin: CGPoint.zero, size: cgImage.size))
@@ -598,7 +605,7 @@ extension CGSize {
 }
 
 enum Screen {
-#if os(iOS) || os(tvOS)
+#if os(iOS) || os(tvOS) || os(visionOS)
     /// Returns the current screen scale. Never returns `0`.
     ///
     /// - note: `UITraitCollection.current` is only populated in the contexts
@@ -623,6 +630,9 @@ enum Screen {
     /// - note: unlike `UITraitCollection.current`, `WKInterfaceDevice` reports
     /// the scale of the device regardless of the context, so it's safe to cache.
     static let scale: CGFloat = max(1, WKInterfaceDevice.current().screenScale)
+#elseif os(macOS)
+    /// Always returns 2.
+    static let scale: CGFloat = 2
 #else
     /// Always returns 1.
     static let scale: CGFloat = 1

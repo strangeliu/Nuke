@@ -240,14 +240,14 @@ struct ImageProcessorFormatTests {
 
 private let identifierFormats: [(any ImageProcessing, String)] = {
     var formats: [(any ImageProcessing, String)] = [
-        (ImageProcessors.RoundedCorners(radius: 16, unit: .pixels), "com.github.kean/nuke/rounded_corners?radius=16.0"),
-        (ImageProcessors.RoundedCorners(radius: 16, unit: .pixels, border: .init(color: .red, width: 2, unit: .pixels)), "com.github.kean/nuke/rounded_corners?radius=16.0,border=Border(color: #FF0000, width: 2.0 pixels)"),
+        (ImageProcessors.RoundedCorners(radius: 16, unit: .pixels), "com.github.kean/nuke/rounded_corners?radius=16.0&style=continuous"),
+        (ImageProcessors.RoundedCorners(radius: 16, unit: .pixels, border: .init(color: .red, width: 2, unit: .pixels)), "com.github.kean/nuke/rounded_corners?radius=16.0&style=continuous,border=Border(color: #FF0000, width: 2.0 pixels)"),
         (ImageProcessors.Circle(), "com.github.kean/nuke/circle"),
         (ImageProcessors.Circle(border: .init(color: .red, width: 2, unit: .pixels)), "com.github.kean/nuke/circle?border=Border(color: #FF0000, width: 2.0 pixels)"),
         (ImageProcessors.Anonymous(id: "com.example/invert") { $0 }, "com.example/invert"),
         // The identifiers of the processors, concatenated
         (ImageProcessors.Composition([]), ""),
-        (ImageProcessors.Composition([ImageProcessors.Circle(), ImageProcessors.RoundedCorners(radius: 8, unit: .pixels)]), "com.github.kean/nuke/circlecom.github.kean/nuke/rounded_corners?radius=8.0")
+        (ImageProcessors.Composition([ImageProcessors.Circle(), ImageProcessors.RoundedCorners(radius: 8, unit: .pixels)]), "com.github.kean/nuke/circlecom.github.kean/nuke/rounded_corners?radius=8.0&style=continuous")
     ]
 #if os(iOS) || os(tvOS) || os(macOS) || os(visionOS)
     formats += [

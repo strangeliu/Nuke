@@ -241,6 +241,6 @@ struct ImageProcessorsCompositionTests {
         ])
 
         // THEN
-        #expect(processor.description == "Composition(processors: [Circle(border: nil), RoundedCorners(radius: 4.0 pixels, border: nil)])")
+        #expect(processor.description == "Composition(processors: [Circle(border: nil), RoundedCorners(radius: 4.0 pixels, style: continuous, border: nil)])")
     }
 }

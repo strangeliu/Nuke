@@ -111,6 +111,14 @@ public struct LazyImage<Content: View>: View {
         map { $0.overrides.processors = processors }
     }
 
+    /// Same as ``processors(_:)``, for processors written at the call site.
+    /// Forwards to the array overload, so `nil` is not expressible here and
+    /// the list replaces the request's processors.
+    public consuming func processors(_ processors: any ImageProcessing...) -> Self {
+        let list: [any ImageProcessing] = processors
+        return self.processors(list)
+    }
+
     /// Sets the priority of the requests, replacing the request's own
     /// priority. `nil` keeps the request's own priority, and it also takes
     /// back an earlier call: the last call wins.
