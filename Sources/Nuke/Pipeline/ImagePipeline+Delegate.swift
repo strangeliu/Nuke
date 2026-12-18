@@ -171,11 +171,7 @@ extension ImagePipeline.Delegate {
 
     public func decompress(response: ImageResponse, request: ImageRequest, pipeline: ImagePipeline) -> ImageResponse {
         var response = response
-        // Use Core Graphics for PNGs: preparingForDisplay() can report -17102 for valid images.
-        response.container.image = ImageDecompression.decompress(
-            image: response.image,
-            isUsingPrepareForDisplay: pipeline.configuration.isUsingPrepareForDisplay && response.container.type != .png
-        )
+        response.container.image = ImageDecompression.decompress(image: response.image, isUsingPrepareForDisplay: pipeline.configuration.isUsingPrepareForDisplay)
         return response
     }
 
